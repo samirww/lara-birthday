@@ -42,10 +42,12 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,244,220,.0) 0,rgba(23,16,12,.38) 100%);pointer-events:none}
 .hero>*{position:relative;z-index:2}
 .badge{display:inline-block;background:var(--lime);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(11px,1.5vw,14px);padding:.55em 1em;border-radius:99px;transform:rotate(-3deg);margin-bottom:clamp(10px,2vw,22px)}
-h1{font-family:var(--display);font-weight:400;line-height:.86;font-size:clamp(56px,min(15.5vw,15svh),190px);color:var(--cream);-webkit-text-stroke:clamp(2px,.35vw,5px) var(--ink);paint-order:stroke fill;text-shadow:clamp(4px,.8vw,12px) clamp(4px,.8vw,12px) 0 var(--ink);text-transform:uppercase;letter-spacing:-.01em}
+h1{font-family:var(--display);font-weight:400;line-height:.86;font-size:clamp(56px,min(15vw,13svh),180px);color:var(--cream);-webkit-text-stroke:clamp(2px,.35vw,5px) var(--ink);paint-order:stroke fill;text-shadow:clamp(4px,.8vw,12px) clamp(4px,.8vw,12px) 0 var(--ink);text-transform:uppercase;letter-spacing:-.01em}
 h1 .pink{color:var(--pink);display:block}
 h1 .l{display:inline-block;animation:bop 1.6s cubic-bezier(.3,1.6,.5,1) infinite}
 @keyframes bop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-.07em) rotate(var(--r,2deg))}}
+.shh{display:block;width:fit-content;max-width:96%;margin:0 auto clamp(14px,2.4vw,26px);background:var(--lime);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:22px;padding:.35em .8em .4em;font-family:var(--display);text-transform:uppercase;font-size:clamp(22px,4.6vw,54px);line-height:1;transform:rotate(-2deg);animation:pulse 1.4s ease-in-out infinite}
+.shh b{display:block;font-family:var(--body);font-weight:900;font-size:.46em;letter-spacing:.06em;margin-top:.35em;background:var(--ink);color:var(--lime);padding:.35em .6em;border-radius:99px}
 .sub{font-family:var(--hand);font-size:clamp(22px,3.4vw,40px);background:var(--ink);color:var(--cream);display:inline-block;padding:.1em .6em .15em;transform:rotate(-2deg);margin-top:clamp(14px,2vw,26px)}
 
 .count{display:flex;gap:clamp(8px,1.6vw,20px);justify-content:center;margin-top:clamp(22px,3.5vw,44px)}
@@ -165,6 +167,7 @@ body.shake{animation:shake .5s}
 <div id="door" role="button" tabindex="0" aria-label="Tap to enter and start the music">
   <div class="big">Lara's<br>Wild<br>Birthday</div>
   <span class="btn">Tap to enter 🐆</span>
+  <div class="shh" style="margin:0;animation:none">🤫 Surprise party<b>Do NOT share this with Lara!</b></div>
   <small>🔊 sound on. it's worth it.</small>
 </div>
 <button id="snd" type="button" aria-label="Mute or unmute the music">🔊</button>
@@ -175,7 +178,7 @@ body.shake{animation:shake .5s}
   <button class="pol float a sway" data-src="/api/album/bottle.jpg" style="--ar:.78" aria-label="Open photo: baby Lara with her bottle"><img src="/api/album/bottle.jpg" alt="Baby Lara drinking from her bottle"><span>cheers!</span></button>
   <button class="pol float b sway" data-src="/api/album/smile.jpg" style="--ar:1.3;animation-delay:-2.5s" aria-label="Open photo: little Lara smiling"><img src="/api/album/smile.jpg" alt="Little Lara smiling"><span>trouble</span></button>
 
-  <div class="badge" id="badge">🤫 Shhh… it's a surprise party</div>
+  <div class="shh" id="badge">🤫 Shhh… it's a surprise party<b>Do NOT share this with Lara!</b></div>
   <h1 id="title" aria-label="Lara's Wild Birthday"></h1>
   <div class="sub" id="sub">countdown to the big SURPRISE 🐆</div>
 

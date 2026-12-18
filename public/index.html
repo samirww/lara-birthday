@@ -147,7 +147,7 @@ footer b{color:var(--pink)}
 .tune iframe{width:100%;height:100%;display:block}
 
 /* ---------- overlays ---------- */
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#fx{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;z-index:90}
 .paw{position:fixed;z-index:49;pointer-events:none;font-size:30px;animation:paw 1s ease-out forwards}
 @keyframes paw{0%{transform:translate(-50%,-50%) scale(.2) rotate(var(--r));opacity:1}30%{transform:translate(-50%,-50%) scale(1.25) rotate(var(--r))}100%{transform:translate(-50%,-90%) scale(1) rotate(var(--r));opacity:0}}
 #lb{position:fixed;inset:0;background:rgba(23,16,12,.9);z-index:60;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
@@ -157,7 +157,7 @@ body.party h1 .pink{color:var(--lime)}
 body.party .hero{animation-duration:8s}
 body.shake{animation:shake .5s}
 @keyframes shake{20%{transform:translate(-6px,3px) rotate(-.6deg)}40%{transform:translate(6px,-4px) rotate(.6deg)}60%{transform:translate(-4px,4px)}80%{transform:translate(4px,-2px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -233,7 +233,7 @@ body.shake{animation:shake .5s}
 (()=>{
 const PARTY = new Date('2026-12-19T12:00:00+04:00').getTime();
 const $ = s => document.querySelector(s);
-const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const reduce = false;
 
 /* tickers */
 const fill = (id, words) => { const h = words.map(w=>`<span>${w}</span><span>✦</span>`).join(''); $(id).innerHTML = h.repeat(6); };
@@ -315,7 +315,8 @@ function enter(){
   const d = $('#door'); if (d.classList.contains('gone')) return;
   wantPlay = true; try{ if (ytReady) yt.playVideo(); }catch(e){}
   d.classList.add('gone'); snd.style.display = 'block';
-  burst(innerWidth/2, innerHeight/2, 220);
+  size(); burst(innerWidth/2, innerHeight/2, 220);
+  setTimeout(() => { burst(innerWidth*.2, innerHeight*.3, 120); burst(innerWidth*.8, innerHeight*.3, 120); }, 500);
 }
 $('#door').addEventListener('click', enter);
 $('#door').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') enter(); });

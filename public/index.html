@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Lara's Wild Birthday</title>
+<meta name="description" content="Shhh, it's a surprise. Be there before 12:00 PM and leave Lara a message.">
+<meta property="og:title" content="Lara's Wild Birthday 🐆">
+<meta property="og:description" content="Shhh, it's a surprise. Be there before 12:00 PM and leave Lara a message.">
+<meta property="og:image" content="/api/album/party.jpg">
+<meta name="theme-color" content="#17100C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐆</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Baloo+Bhaijaan+2:wght@500;700&family=DM+Sans:wght@500;700;900&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#F2B441; --pink:#FF3EA5; --ink:#17100C; --cream:#FFF4DC; --lime:#C8FF2E;
+  --display:'Bagel Fat One','Baloo Bhaijaan 2',system-ui,sans-serif;
+  --hand:'Gochi Hand','Baloo Bhaijaan 2',cursive;
+  --body:'DM Sans','Baloo Bhaijaan 2',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--ink);font-family:var(--body);font-weight:500;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--ink);color:var(--pink);font-family:var(--display);font-size:clamp(15px,2.2vw,22px);letter-spacing:.04em;white-space:nowrap;overflow:hidden;padding:.55em 0;border-block:3px solid var(--ink);position:relative;z-index:3}
+.ticker.alt{background:var(--pink);color:var(--ink)}
+.ticker.lime{background:var(--lime);color:var(--ink)}
+.ticker div{display:inline-block;animation:slide 28s linear infinite}
+.ticker.rev div{animation-direction:reverse}
+.ticker span{padding:0 .8em}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;background:url(/img/leopard-gold.svg) center/clamp(380px,46vw,640px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(28px,5vw,64px) 18px 70px;text-align:center;overflow:hidden;animation:prowl 60s linear infinite}
+@keyframes prowl{to{background-position:640px 1280px}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,244,220,.0) 0,rgba(23,16,12,.38) 100%);pointer-events:none}
+.hero>*{position:relative;z-index:2}
+.badge{display:inline-block;background:var(--lime);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(11px,1.5vw,14px);padding:.55em 1em;border-radius:99px;transform:rotate(-3deg);margin-bottom:clamp(10px,2vw,22px)}
+h1{font-family:var(--display);font-weight:400;line-height:.86;font-size:clamp(56px,min(15.5vw,15svh),190px);color:var(--cream);-webkit-text-stroke:clamp(2px,.35vw,5px) var(--ink);paint-order:stroke fill;text-shadow:clamp(4px,.8vw,12px) clamp(4px,.8vw,12px) 0 var(--ink);text-transform:uppercase;letter-spacing:-.01em}
+h1 .pink{color:var(--pink);display:block}
+h1 .l{display:inline-block;animation:bop 1.6s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes bop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-.07em) rotate(var(--r,2deg))}}
+.sub{font-family:var(--hand);font-size:clamp(22px,3.4vw,40px);background:var(--ink);color:var(--cream);display:inline-block;padding:.1em .6em .15em;transform:rotate(-2deg);margin-top:clamp(14px,2vw,26px)}
+
+.count{display:flex;gap:clamp(8px,1.6vw,20px);justify-content:center;margin-top:clamp(22px,3.5vw,44px)}
+.unit{background:var(--ink);color:var(--pink);border-radius:clamp(12px,1.8vw,24px);width:clamp(72px,17vw,170px);padding:clamp(10px,1.6vw,20px) 0 clamp(8px,1.2vw,14px);box-shadow:clamp(4px,.6vw,8px) clamp(4px,.6vw,8px) 0 var(--pink);border:3px solid var(--ink)}
+.unit:nth-child(even){transform:rotate(2deg);color:var(--gold);box-shadow:clamp(4px,.6vw,8px) clamp(4px,.6vw,8px) 0 var(--cream)}
+.unit:nth-child(odd){transform:rotate(-2deg)}
+.unit b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(40px,min(10vw,11svh),104px);line-height:1;font-variant-numeric:tabular-nums}
+.unit b.tick{animation:tick .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes tick{0%{transform:scale(1.25) rotate(-4deg)}100%{transform:none}}
+.unit small{display:block;color:var(--cream);font-weight:900;font-size:clamp(9px,1.3vw,13px);letter-spacing:.18em;text-transform:uppercase;margin-top:.3em}
+.when{margin-top:clamp(16px,2.4vw,28px);font-weight:900;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(12px,1.6vw,16px);background:var(--cream);border:3px solid var(--ink);display:inline-block;padding:.5em 1em;border-radius:10px;box-shadow:4px 4px 0 var(--ink)}
+.hush{font-family:var(--hand);font-size:clamp(18px,2.2vw,26px);background:var(--pink);color:var(--ink);border:3px solid var(--ink);display:block;width:fit-content;max-width:94%;margin:14px auto 0;padding:.1em .7em .2em;transform:rotate(1.5deg)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:clamp(18px,2.6vw,30px)}
+.btn{font-family:var(--display);font-size:clamp(18px,2.4vw,26px);text-transform:uppercase;letter-spacing:.03em;background:var(--pink);color:var(--ink);border:3px solid var(--ink);border-radius:99px;padding:.5em 1.2em .45em;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s;text-decoration:none;display:inline-block}
+.btn:hover{transform:translate(-2px,-2px) rotate(-2deg);box-shadow:8px 8px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn.cream{background:var(--cream)}.btn.lime{background:var(--lime)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.pol:focus-visible{outline:4px solid var(--lime);outline-offset:3px}
+
+.hero .float{position:absolute;z-index:1;width:clamp(120px,17vw,250px)}
+.float.a{left:clamp(-30px,2vw,60px);top:clamp(70px,13vh,150px);--rot:-11deg}
+.float.b{right:clamp(-30px,2vw,60px);bottom:clamp(60px,12vh,140px);--rot:9deg}
+@media(max-width:760px){.hero .float.a{top:auto;bottom:-22px;left:-26px}.hero .float.b{bottom:auto;top:50px;right:-30px}.hero .float{width:112px}}
+
+/* ---------- polaroids ---------- */
+.pol{background:#fff;padding:9px 9px 0;box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 0 2px var(--ink);transform:rotate(var(--rot,0deg));transition:transform .25s cubic-bezier(.3,1.6,.5,1);cursor:zoom-in;display:block;width:100%;text-align:center}
+.pol img{width:100%;aspect-ratio:var(--ar,1);object-fit:cover;background:#ddd}
+.pol span{display:block;font-family:var(--hand);font-size:clamp(16px,1.9vw,23px);color:var(--ink);padding:.35em .2em .5em;line-height:1.1}
+.pol:hover{transform:rotate(calc(var(--rot,0deg) * -0.5)) scale(1.06);z-index:5;position:relative}
+.sway{animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(var(--rot))}50%{transform:rotate(calc(var(--rot) + 5deg)) translateY(-8px)}}
+
+.album{background:url(/img/leopard-pink.svg) center/clamp(380px,46vw,640px);padding:clamp(50px,8vw,110px) 18px clamp(60px,9vw,120px);position:relative}
+h2{font-family:var(--display);font-weight:400;text-transform:uppercase;text-align:center;line-height:.9;font-size:clamp(44px,9vw,120px);color:var(--cream);-webkit-text-stroke:clamp(2px,.25vw,4px) var(--ink);paint-order:stroke fill;text-shadow:clamp(3px,.5vw,7px) clamp(3px,.5vw,7px) 0 var(--ink)}
+h2 em{font-style:normal;color:var(--lime)}
+.lede{font-family:var(--hand);text-align:center;font-size:clamp(20px,2.6vw,30px);margin:14px auto 0;background:var(--ink);color:var(--cream);width:fit-content;max-width:92%;padding:.1em .7em .2em;transform:rotate(1.5deg)}
+.pile{max-width:1180px;margin:clamp(34px,5vw,64px) auto 0;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2.4vw,34px);align-items:center}
+.pile .pol:nth-child(1){grid-column:1/5;--rot:-5deg}
+.pile .pol:nth-child(2){grid-column:5/10;--rot:3deg}
+.pile .pol:nth-child(3){grid-column:10/13;--rot:-3deg}
+.pile .pol:nth-child(4){grid-column:1/4;--rot:4deg}
+.pile .pol:nth-child(5){grid-column:4/9;--rot:-2deg}
+.pile .pol:nth-child(6){grid-column:9/13;--rot:5deg}
+.pile .pol:nth-child(7){grid-column:4/10;--rot:-4deg}
+@media(max-width:760px){
+  .pile{grid-template-columns:repeat(2,1fr);grid-auto-flow:dense}
+  .pile .pol:nth-child(n){grid-column:auto}
+  .pile .pol:nth-child(2),.pile .pol:nth-child(5),.pile .pol:nth-child(7){grid-column:1/3}
+}
+
+/* ---------- wall ---------- */
+.wallsec{background:url(/img/leopard-night.svg) center/clamp(380px,46vw,640px);padding:clamp(50px,8vw,110px) 18px clamp(70px,9vw,120px)}
+.wallsec h2 em{color:var(--pink)}
+.wallsec .lede{background:var(--pink);color:var(--ink)}
+form{max-width:640px;margin:clamp(30px,4.5vw,54px) auto 0;background:var(--cream);border:4px solid var(--ink);border-radius:26px;padding:clamp(18px,3vw,32px);box-shadow:10px 10px 0 var(--pink);transform:rotate(-.7deg);position:relative}
+form::before{content:"🐾";position:absolute;top:-26px;right:18px;font-size:46px;transform:rotate(18deg)}
+label{display:block;font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:12px;margin:0 0 6px 4px}
+input[type=text],textarea{width:100%;font-family:var(--hand);font-size:22px;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:.45em .7em;margin-bottom:16px;resize:vertical}
+textarea{min-height:120px}
+::placeholder{color:#b9a98c}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pick{font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:13px;background:var(--gold);border:3px solid var(--ink);border-radius:99px;padding:.8em 1.2em;box-shadow:4px 4px 0 var(--ink);cursor:pointer;margin:0}
+.pick:hover{transform:rotate(-2deg)}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick:focus-within{outline:4px solid var(--pink);outline-offset:3px}
+#prev{display:none;align-items:center;gap:10px}
+#prev img{width:64px;height:64px;object-fit:cover;border:3px solid var(--ink);border-radius:10px;transform:rotate(-4deg)}
+#prev button{background:var(--ink);color:var(--cream);border-radius:99px;width:30px;height:30px;font-weight:900}
+form .btn{margin-left:auto}
+#note{font-weight:700;min-height:1.4em;margin-top:12px;font-size:15px}
+#note.bad{color:#c2103f}
+
+#wall{max-width:1240px;margin:clamp(40px,6vw,72px) auto 0;columns:4 260px;column-gap:22px}
+.card{break-inside:avoid;display:inline-block;width:100%;margin:14px 0 12px;background:var(--cream);border:3px solid var(--ink);border-radius:6px;padding:16px 16px 12px;box-shadow:6px 6px 0 rgba(0,0,0,.55);transform:rotate(var(--rot,0deg));position:relative;animation:pop .5s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes pop{from{transform:scale(.6) rotate(12deg);opacity:0}}
+.card.c1{background:var(--pink)}.card.c2{background:var(--gold)}.card.c3{background:#fff}.card.c4{background:var(--lime)}
+.card::before{content:"";position:absolute;top:-13px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,244,220,.6);border:1px dashed rgba(23,16,12,.35);transform:rotate(-3deg)}
+.card img{width:100%;border:3px solid var(--ink);margin-bottom:10px;background:#0002;cursor:zoom-in}
+.card p{font-family:var(--hand);font-size:22px;line-height:1.18;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.card cite{display:block;font-style:normal;font-weight:900;text-transform:uppercase;letter-spacing:.1em;font-size:12px;margin-top:10px;unicode-bidi:plaintext}
+.card cite::before{content:"— "}
+.card .x{position:absolute;top:-12px;right:-12px;width:30px;height:30px;border-radius:50%;background:#c2103f;color:#fff;font-weight:900;border:2px solid var(--ink)}
+#empty{color:var(--cream);font-family:var(--hand);font-size:26px;text-align:center;margin-top:40px}
+
+footer{background:var(--ink);color:var(--cream);text-align:center;padding:34px 18px 44px;font-weight:700;letter-spacing:.06em;font-size:13px;text-transform:uppercase}
+footer b{color:var(--pink)}
+
+/* ---------- overlays ---------- */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.paw{position:fixed;z-index:49;pointer-events:none;font-size:30px;animation:paw 1s ease-out forwards}
+@keyframes paw{0%{transform:translate(-50%,-50%) scale(.2) rotate(var(--r));opacity:1}30%{transform:translate(-50%,-50%) scale(1.25) rotate(var(--r))}100%{transform:translate(-50%,-90%) scale(1) rotate(var(--r));opacity:0}}
+#lb{position:fixed;inset:0;background:rgba(23,16,12,.9);z-index:60;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:min(92vw,1000px);max-height:88vh;border:10px solid #fff;box-shadow:0 0 0 3px var(--ink),14px 14px 0 var(--pink);transform:rotate(-1.5deg)}
+body.party h1 .pink{color:var(--lime)}
+body.party .hero{animation-duration:8s}
+body.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translate(-6px,3px) rotate(-.6deg)}40%{transform:translate(6px,-4px) rotate(.6deg)}60%{transform:translate(-4px,4px)}80%{transform:translate(4px,-2px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="ticker" aria-hidden="true"><div id="t1"></div></div>
+
+<header class="hero">
+  <button class="pol float a sway" data-src="/api/album/bottle.jpg" style="--ar:.78" aria-label="Open photo: baby Lara with her bottle"><img src="/api/album/bottle.jpg" alt="Baby Lara drinking from her bottle"><span>cheers!</span></button>
+  <button class="pol float b sway" data-src="/api/album/smile.jpg" style="--ar:1.3;animation-delay:-2.5s" aria-label="Open photo: little Lara smiling"><img src="/api/album/smile.jpg" alt="Little Lara smiling"><span>trouble</span></button>
+
+  <div class="badge" id="badge">🤫 Shhh… it's a surprise party</div>
+  <h1 id="title" aria-label="Lara's Wild Birthday"></h1>
+  <div class="sub" id="sub">countdown to the big SURPRISE 🐆</div>
+
+  <div class="count" id="count" role="timer" aria-label="Time left until the party">
+    <div class="unit"><b id="d">00</b><small>Days</small></div>
+    <div class="unit"><b id="h">00</b><small>Hours</small></div>
+    <div class="unit"><b id="m">00</b><small>Mins</small></div>
+    <div class="unit"><b id="s">00</b><small>Secs</small></div>
+  </div>
+  <div class="when">Sat 19 Dec · Be there <u>before</u> 12:00 PM · Jewelz by Danube, Dubai</div>
+  <div class="hush">Lara walks in at 12:00. Don't be late, and don't tell her!</div>
+  <div class="cta">
+    <button class="btn" id="roar" type="button">Roar for Lara 🐆</button>
+    <a class="btn cream" href="#wallsec">Leave a message</a>
+    <a class="btn lime" href="https://maps.app.goo.gl/WNRcwcXzc3k6i45n9" target="_blank" rel="noopener">📍 Get directions</a>
+  </div>
+</header>
+
+<div class="ticker alt rev" aria-hidden="true"><div id="t2"></div></div>
+
+<section class="album">
+  <h2>Born <em>wild</em></h2>
+  <p class="lede">exhibits 1 to 7: she was always like this</p>
+  <div class="pile" id="pile"></div>
+</section>
+
+<div class="ticker lime" aria-hidden="true"><div id="t3"></div></div>
+
+<section class="wallsec" id="wallsec">
+  <h2>Leave your <em>paw print</em></h2>
+  <p class="lede">write Lara something. add a photo of you two. she reads it all at the party.</p>
+
+  <form id="f" novalidate>
+    <label for="name">Your name</label>
+    <input type="text" id="name" name="name" maxlength="40" placeholder="who dis?" autocomplete="name" dir="auto">
+    <label for="msg">Your message for Lara</label>
+    <textarea id="msg" name="msg" maxlength="600" placeholder="Happy birthday you wild thing…" dir="auto"></textarea>
+    <div class="row">
+      <label class="pick">📸 Add a photo<input type="file" id="file" accept="image/*"></label>
+      <div id="prev"><img alt="Your photo preview"><button type="button" id="rm" aria-label="Remove photo">✕</button></div>
+      <button class="btn" id="send" type="submit">Send it 🐾</button>
+    </div>
+    <div id="note" role="status" aria-live="polite"></div>
+  </form>
+
+  <div id="wall" aria-live="polite"></div>
+  <p id="empty" hidden>No paw prints yet. Be the first!</p>
+</section>
+
+<footer>Made with <b>love</b> for Lara · Happy birthday, wild one 🐆</footer>
+
+<div id="lb" role="dialog" aria-label="Photo" aria-modal="true"><img alt=""></div>
+
+<script>
+(()=>{
+const PARTY = new Date('2026-12-19T12:00:00+04:00').getTime();
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* tickers */
+const fill = (id, words) => { const h = words.map(w=>`<span>${w}</span><span>✦</span>`).join(''); $(id).innerHTML = h.repeat(6); };
+fill('#t1',["Shhh it's a surprise","Lara's birthday","Don't tell Lara","Wild one","Be there before 12","Party animal","Queen of the jungle"]);
+fill('#t2',["Happy birthday Lara","Purrrfect","Fierce since day one","Spot the birthday girl","Hbd wild thing"]);
+fill('#t3',["Leave a message","Drop a photo","Make her cry (happy tears)","Paw prints only","Say something sweet"]);
+
+/* bouncy title */
+const title = $('#title');
+const setTitle = lines => {
+  title.innerHTML = lines.map((ln,i)=>`<span class="${i===1?'pink':''}" style="display:block" aria-hidden="true">${[...ln].map((c,j)=>c===' '?' ':`<span class="l" style="animation-delay:${(i*5+j)*-.13}s;--r:${j%2?3:-3}deg">${c}</span>`).join('')}</span>`).join('');
+};
+setTitle(["Lara's","Wild","Birthday"]);
+
+/* countdown */
+const pad = n => String(n).padStart(2,'0');
+const els = {d:$('#d'),h:$('#h'),m:$('#m'),s:$('#s')};
+let party = false;
+function tick(){
+  let t = PARTY - Date.now();
+  if (t <= 0){ if(!party) startParty(); t = 0; }
+  const v = {d:Math.floor(t/864e5), h:Math.floor(t/36e5)%24, m:Math.floor(t/6e4)%60, s:Math.floor(t/1e3)%60};
+  for (const k in v){ const txt = pad(v[k]); if (els[k].textContent !== txt){ els[k].textContent = txt; els[k].classList.remove('tick'); void els[k].offsetWidth; els[k].classList.add('tick'); } }
+}
+function startParty(){
+  party = true; document.body.classList.add('party');
+  setTitle(["Surprise","Lara!"]); title.setAttribute('aria-label',"Surprise, Lara!");
+  $('#sub').textContent = 'happy birthday LARA!! 🎉🐆';
+  $('#badge').textContent = 'It\'s happening right now'; const hu = document.querySelector('.hush'); if (hu) hu.style.display = 'none';
+  $('#count').style.display = 'none';
+  burst(innerWidth/2, innerHeight/3, 260);
+  if(!reduce) setInterval(()=>burst(Math.random()*innerWidth, Math.random()*innerHeight*.5, 60), 2600);
+}
+
+/* confetti */
+const cv = $('#fx'), cx = cv.getContext('2d'); let bits = [], raf = 0;
+const size = () => { const r = Math.min(devicePixelRatio||1, 2); cv.width = innerWidth*r; cv.height = innerHeight*r; cx.setTransform(r,0,0,r,0,0); };
+size(); addEventListener('resize', size);
+const COLS = ['#FF3EA5','#F2B441','#C8FF2E','#FFF4DC','#17100C'];
+function burst(x, y, n=90){
+  if (reduce) return;
+  for (let i=0;i<n;i++){ const a = Math.random()*Math.PI*2, v = 4+Math.random()*11;
+    bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:5+Math.random()*8,c:COLS[i%COLS.length],rot:Math.random()*6,vr:(Math.random()-.5)*.5,life:0,spot:Math.random()<.4}); }
+  if (bits.length > 900) bits = bits.slice(-900);
+  if (!raf) raf = requestAnimationFrame(draw);
+}
+function draw(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  bits = bits.filter(b => b.y < innerHeight+40 && b.life < 260);
+  for (const b of bits){ b.vy += .28; b.vx *= .985; b.x += b.vx; b.y += b.vy; b.rot += b.vr; b.life++;
+    cx.save(); cx.translate(b.x,b.y); cx.rotate(b.rot); cx.fillStyle = b.c;
+    if (b.spot){ cx.beginPath(); cx.ellipse(0,0,b.r,b.r*.7,0,0,7); cx.fill(); }
+    else cx.fillRect(-b.r,-b.r*.4,b.r*2,b.r*.8);
+    cx.restore(); }
+  raf = bits.length ? requestAnimationFrame(draw) : 0;
+}
+
+/* paw prints wherever you tap */
+addEventListener('pointerdown', e => {
+  if (reduce || e.target.closest('form,#lb')) return;
+  const p = document.createElement('div'); p.className = 'paw'; p.textContent = '🐾';
+  p.style.left = e.clientX+'px'; p.style.top = e.clientY+'px'; p.style.setProperty('--r', (Math.random()*60-30)+'deg');
+  document.body.appendChild(p); setTimeout(()=>p.remove(), 1000);
+});
+
+/* roar */
+let ac;
+function roar(){
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    const t = ac.currentTime, o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain(), f = ac.createBiquadFilter();
+    o.type='sawtooth'; o2.type='square'; o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(62,t+1.1);
+    o2.frequency.setValueAtTime(76,t); o2.frequency.exponentialRampToValueAtTime(40,t+1.1);
+    lfo.frequency.value = 27; lg.gain.value = 34; lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+    f.type='lowpass'; f.frequency.setValueAtTime(1300,t); f.frequency.exponentialRampToValueAtTime(260,t+1.1);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.32,t+.08); g.gain.exponentialRampToValueAtTime(.001,t+1.2);
+    o.connect(f); o2.connect(f); f.connect(g); g.connect(ac.destination);
+    [o,o2,lfo].forEach(n=>{n.start(t); n.stop(t+1.25);});
+  }catch(e){}
+}
+const ROARS = ['ROARRR 🐆','Louder!! 🐆','RAWR XD 🐆','She heard that 🐆','Again! 🐆'];
+let rc = 0;
+$('#roar').addEventListener('click', e => {
+  roar(); const r = e.currentTarget.getBoundingClientRect(); burst(r.left+r.width/2, r.top, 140);
+  e.currentTarget.textContent = ROARS[rc++ % ROARS.length];
+  if(!reduce){ document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake'); }
+});
+
+/* album */
+const PHOTOS = [
+  ['dance','Dance floor: taken','Little Lara dancing with a fluffy white dog',.72],
+  ['party','The original party girl','Lara at her birthday party surrounded by friends in party hats',1.55],
+  ['bottle','First drink of the night','Baby Lara drinking from her bottle',.72],
+  ['pose','Born to pose','Young Lara posing with her arm behind her head',1.4],
+  ['apple','Eyes on the prize','Lara playing the apple-on-a-string game',1.45],
+  ['smile','Trouble since day one','Little Lara smiling in a red sweater',1.5],
+  ['dog','Her first bodyguard','Little Lara playing with a fluffy white dog',1.6],
+];
+$('#pile').innerHTML = PHOTOS.map(([f,c,a,ar]) => `<button class="pol" data-src="/api/album/${f}.jpg" style="--ar:${ar}" aria-label="Open photo: ${a}"><img src="/api/album/${f}.jpg" alt="${a}" loading="lazy"><span>${c}</span></button>`).join('');
+
+/* lightbox */
+const lb = $('#lb');
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-src]');
+  if (t){ lb.querySelector('img').src = t.dataset.src; lb.classList.add('on'); return; }
+  if (e.target.closest('#lb')) lb.classList.remove('on');
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+
+/* ---------- the wall ---------- */
+const wall = $('#wall'), note = $('#note'), form = $('#f'), fileIn = $('#file'), prev = $('#prev');
+const params = new URLSearchParams(location.search);
+let admin = params.get('admin') || '';
+try{ if (admin) sessionStorage.setItem('adm', admin); else admin = sessionStorage.getItem('adm') || ''; }catch(e){}
+const seen = new Set();
+const hash = s => { let h = 0; for (const c of s) h = (h*31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
+
+function card(p){
+  const h = hash(p.id), el = document.createElement('article');
+  el.className = 'card c' + (h % 5); el.style.setProperty('--rot', ((h % 9) - 4) * .8 + 'deg'); el.dataset.id = p.id;
+  if (p.photo){ const i = new Image(); i.src = '/api/photo/' + p.id; i.alt = 'Photo from ' + p.name; i.loading = 'lazy'; i.dataset.src = i.src; el.appendChild(i); }
+  if (p.msg){ const t = document.createElement('p'); t.textContent = p.msg; el.appendChild(t); }
+  const c = document.createElement('cite'); c.textContent = p.name; el.appendChild(c);
+  if (admin){ const x = document.createElement('button'); x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label','Delete this post');
+    x.onclick = async ev => { ev.stopPropagation(); const r = await fetch('/api/posts/' + p.id, {method:'DELETE', headers:{'x-admin-key':admin}}); if (r.ok){ el.remove(); seen.delete(p.id); } else alert('Could not delete (wrong key?)'); };
+    el.appendChild(x); }
+  return el;
+}
+async function load(){
+  try{
+    const r = await fetch('/api/posts', {cache:'no-store'}); if (!r.ok) return;
+    const posts = await r.json(), ids = new Set(posts.map(p=>p.id));
+    for (const el of [...wall.children]) if (!ids.has(el.dataset.id)){ seen.delete(el.dataset.id); el.remove(); }
+    for (const p of posts.slice().reverse()) if (!seen.has(p.id)){ seen.add(p.id); wall.prepend(card(p)); }
+    $('#empty').hidden = posts.length > 0;
+  }catch(e){}
+}
+load(); setInterval(() => { if (!document.hidden) load(); }, 20000);
+
+/* photo picking + shrinking on the phone before upload */
+let blob = null;
+async function shrink(file){
+  let src;
+  try{ src = await createImageBitmap(file, {imageOrientation:'from-image'}); }
+  catch(e){ src = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(file); }); }
+  const max = 1400, k = Math.min(1, max / Math.max(src.width, src.height));
+  const c = document.createElement('canvas'); c.width = Math.round(src.width*k); c.height = Math.round(src.height*k);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  return new Promise(ok => c.toBlob(ok, 'image/jpeg', .82));
+}
+fileIn.addEventListener('change', async () => {
+  const f = fileIn.files[0]; if (!f) return;
+  note.className = ''; note.textContent = 'Getting your photo ready…';
+  try{ blob = await shrink(f); if (!blob) throw 0; prev.querySelector('img').src = URL.createObjectURL(blob); prev.style.display = 'flex'; note.textContent = ''; }
+  catch(e){ blob = null; prev.style.display = 'none'; note.className = 'bad'; note.textContent = "Couldn't read that photo. Try a JPG or a screenshot of it."; }
+  fileIn.value = '';
+});
+$('#rm').addEventListener('click', () => { blob = null; prev.style.display = 'none'; });
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('#name').value.trim(), msg = $('#msg').value.trim(), btn = $('#send');
+  note.className = 'bad';
+  if (!name){ note.textContent = 'Tell Lara who you are!'; $('#name').focus(); return; }
+  if (!msg && !blob){ note.textContent = 'Write a message or add a photo first.'; $('#msg').focus(); return; }
+  const fd = new FormData(); fd.append('name', name); fd.append('msg', msg); if (blob) fd.append('photo', blob, 'photo.jpg');
+  btn.disabled = true; btn.textContent = 'Sending…'; note.className = ''; note.textContent = '';
+  try{
+    const r = await fetch('/api/posts', {method:'POST', body:fd}); const j = await r.json().catch(()=>({}));
+    if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.');
+    seen.add(j.id); wall.prepend(card(j)); $('#empty').hidden = true;
+    $('#msg').value = ''; blob = null; prev.style.display = 'none';
+    try{ localStorage.setItem('who', name); }catch(e){}
+    note.textContent = 'Posted! Lara is going to love it 🐆';
+    const b = btn.getBoundingClientRect(); burst(b.left+b.width/2, b.top, 160);
+    wall.firstChild.scrollIntoView({behavior: reduce?'auto':'smooth', block:'center'});
+  }catch(err){ note.className = 'bad'; note.textContent = err.message; }
+  btn.disabled = false; btn.textContent = 'Send it 🐾';
+});
+try{ const w = localStorage.getItem('who'); if (w) $('#name').value = w; }catch(e){}
+
+tick(); setInterval(tick, 250);
+if (PARTY - Date.now() > 0) setTimeout(()=>burst(innerWidth/2, innerHeight*.35, 120), 700);
+})();
+</script>
+</body>
+</html>

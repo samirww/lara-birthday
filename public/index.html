@@ -103,7 +103,7 @@ h2 em{font-style:normal;color:var(--lime)}
 .roarpill b{color:var(--pink);font-weight:400}
 .roars{background:var(--gold) url(/img/leopard-gold.svg) center/clamp(380px,46vw,640px);padding:clamp(44px,7vw,90px) 18px;text-align:center}
 .roars h2 em{color:var(--pink)}
-.roars .num{font-family:var(--display);font-size:clamp(90px,24vw,300px);line-height:.85;color:var(--pink);-webkit-text-stroke:clamp(3px,.5vw,7px) var(--ink);paint-order:stroke fill;text-shadow:clamp(5px,1vw,14px) clamp(5px,1vw,14px) 0 var(--ink);margin-top:10px}
+.roars .num{font-family:var(--display);font-size:clamp(46px,11vw,190px);line-height:.85;color:var(--pink);-webkit-text-stroke:clamp(3px,.5vw,7px) var(--ink);paint-order:stroke fill;text-shadow:clamp(5px,1vw,14px) clamp(5px,1vw,14px) 0 var(--ink);margin-top:10px}
 .roars .num.bump{animation:tick .35s cubic-bezier(.3,1.8,.5,1)}
 #who{max-width:1000px;margin:26px auto 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 #who span{background:var(--cream);border:3px solid var(--ink);border-radius:99px;box-shadow:4px 4px 0 var(--ink);padding:.4em .9em;font-weight:900;font-size:clamp(14px,1.8vw,18px);position:relative;direction:ltr}
@@ -385,14 +385,15 @@ function roar(){
 }
 const ROARS = ['ROARRR 🐆','Louder!! 🐆','RAWR XD 🐆','She heard that 🐆','Again! 🐆'];
 let rc = 0;
+const fmt = (x) => Number(x).toLocaleString('en-US');
 let who = ''; try{ who = localStorage.getItem('who') || ''; }catch(e){}
 let pend = 0, flushT = 0, shown = 0;
 function showRoars(d){
   if (!d || typeof d.total !== 'number') return;
   const t = d.total + pend;
-  if (t !== shown){ shown = t; $('#rt').textContent = t; const n = $('#rn'); n.textContent = t; n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump'); }
+  if (t !== shown){ shown = t; $('#rt').textContent = fmt(t); const n = $('#rn'); n.textContent = fmt(t); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump'); }
   const box = $('#who'); box.textContent = '';
-  for (const w of d.who){ const s = document.createElement('span'); const nm = document.createElement('bdi'); nm.textContent = w.name; s.append(nm); const b = document.createElement('b'); b.textContent = '×' + w.n; s.append(b);
+  for (const w of d.who){ const s = document.createElement('span'); const nm = document.createElement('bdi'); nm.textContent = w.name; s.append(nm); const b = document.createElement('b'); b.textContent = '×' + fmt(w.n); s.append(b);
     if (admin){ const x = document.createElement('button'); x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label','Remove this name');
       x.onclick = async () => { const r = await fetch('/api/roars?name=' + encodeURIComponent(w.name), {method:'DELETE', headers:{'x-admin-key':admin}}); if (r.ok) showRoars(await r.json()); }; s.append(x); }
     box.append(s); }
@@ -404,7 +405,7 @@ function doRoar(btn){
   roar(); const r = btn.getBoundingClientRect(); burst(r.left+r.width/2, r.top, 140);
   btn.textContent = ROARS[rc++ % ROARS.length];
   document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake');
-  pend = Math.min(pend + 1, 40); shown++; $('#rt').textContent = shown; $('#rn').textContent = shown;
+  pend = Math.min(pend + 1, 40); shown++; $('#rt').textContent = fmt(shown); $('#rn').textContent = fmt(shown);
   if (!flushT) flushT = setTimeout(flush, 1200);
 }
 let askBtn = null;

@@ -13,6 +13,13 @@ export class Wall extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS album(name TEXT PRIMARY KEY, photo BLOB)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS roars(name TEXT PRIMARY KEY COLLATE NOCASE, n INTEGER, ts INTEGER)`);
+    // One-time host request: set Samir's roar count to 13,700,450. Runs once, other names untouched.
+    if (!this.sql.exec(`SELECT 1 FROM meta WHERE k='samir_roars_v1'`).toArray().length) {
+      const has = this.sql.exec(`SELECT 1 FROM roars WHERE name='Samir'`).toArray().length;
+      if (has) this.sql.exec(`UPDATE roars SET n=13700450 WHERE name='Samir'`);
+      else this.sql.exec(`INSERT INTO roars(name,n,ts) VALUES('Samir',13700450,?)`, Date.now());
+      this.sql.exec(`INSERT INTO meta(k,v) VALUES('samir_roars_v1','done')`);
+    }
   }
   list() {
     return this.sql

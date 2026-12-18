@@ -300,7 +300,7 @@ addEventListener('pointerdown', e => {
 });
 
 /* music: starts on the tap that opens the door (phones block sound before a tap) */
-const SONGS = ['btPJPFnesV4','_qDML_BCju8']; let si = 0, yt = null, ytReady = false, wantPlay = false, muted = false;
+const SONGS = ['_qDML_BCju8','btPJPFnesV4']; let si = 0, yt = null, ytReady = false, wantPlay = false, muted = false;
 const snd = $('#snd');
 window.onYouTubeIframeAPIReady = () => {
   yt = new YT.Player('yt', { videoId: SONGS[0], playerVars: {playsinline:1, rel:0, modestbranding:1},

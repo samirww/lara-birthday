@@ -190,10 +190,11 @@ body.shake{animation:shake .5s}
 #upbar.done{background:var(--pink)}
 body.hasbar #snd{bottom:calc(100px + env(safe-area-inset-bottom))}
 body.hasbar footer{padding-bottom:120px}
-#upsheet{position:fixed;inset:0;z-index:72;background:rgba(23,16,12,.82);display:none;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+#upsheet{position:fixed;inset:0;height:100vh;height:100dvh;z-index:90;background:rgba(23,16,12,.86);display:none;align-items:center;justify-content:center;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+body.sheeton #upbar{display:none}
+body:has(#upsheet.on) #upbar{display:none}
 #upsheet.on{display:flex}
-@media(min-width:700px){#upsheet{align-items:center}}
-#upsheet .box{background:var(--cream);border:4px solid var(--ink);border-radius:26px;box-shadow:10px 10px 0 var(--pink);padding:24px 20px 20px;max-width:440px;width:100%;text-align:center;position:relative}
+#upsheet .box{margin:auto;background:var(--cream);border:4px solid var(--ink);border-radius:26px;box-shadow:10px 10px 0 var(--pink);padding:24px 20px 20px;max-width:440px;width:100%;text-align:center;position:relative}
 #upsheet h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,8vw,36px);line-height:.95;margin-bottom:6px}
 #upsheet p{font-family:var(--hand);font-size:21px;margin-bottom:14px}
 #upsheet .go{display:flex;align-items:center;justify-content:center;gap:.4em;width:100%;min-height:68px;font-family:var(--display);font-size:24px;line-height:1;text-transform:uppercase;background:var(--lime);color:var(--ink);border:4px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink)}
@@ -555,6 +556,8 @@ try{ const w = localStorage.getItem('who'); if (w) $('#name').value = w; }catch(
 
 /* ---------- big party photo upload: many photos at once, one post each ---------- */
 const bulk = $('#bulk'), bar = $('#upbar'), sheet = $('#upsheet'), toast = $('#uptoast');
+const sheetOn = () => { sheet.classList.add('on'); document.body.classList.add('sheeton'); };
+const sheetOff = () => { sheet.classList.remove('on'); document.body.classList.remove('sheeton'); };
 const MAXPICK = 30;
 let busy = false, failed = [], hideT = 0;
 const myName = () => { try{ return who || localStorage.getItem('who') || $('#name').value.trim(); }catch(e){ return who || $('#name').value.trim(); } };
@@ -562,7 +565,7 @@ function openPicker(){ bulk.value = ''; bulk.click(); }
 function startUpload(){
   if (busy) return;
   const n = myName();
-  if (!n){ sheet.classList.add('on'); $('#uperr').textContent = ''; setTimeout(() => $('#upname').focus(), 50); return; }
+  if (!n){ sheetOn(); $('#uperr').textContent = ''; setTimeout(() => $('#upname').focus(), 50); return; }
   openPicker();
 }
 function sheetGo(){
@@ -570,14 +573,14 @@ function sheetGo(){
   if (!v){ $('#uperr').textContent = 'Tell Lara who you are first!'; $('#upname').focus(); return; }
   who = v.slice(0, 40); try{ localStorage.setItem('who', who); }catch(e){}
   if (!$('#name').value) $('#name').value = who;
-  sheet.classList.remove('on'); openPicker();
+  sheetOff(); openPicker();
 }
 ['#upbig','#upbig2'].forEach(id => $(id).addEventListener('click', startUpload));
 bar.addEventListener('click', () => { enter(); startUpload(); });
 $('#upgo').addEventListener('click', sheetGo);
 $('#upname').addEventListener('keydown', e => { if (e.key === 'Enter') sheetGo(); });
-$('#upx').addEventListener('click', () => sheet.classList.remove('on'));
-sheet.addEventListener('click', e => { if (e.target === sheet) sheet.classList.remove('on'); });
+$('#upx').addEventListener('click', sheetOff);
+sheet.addEventListener('click', e => { if (e.target === sheet) sheetOff(); });
 
 function showToast(title, pct, acts, okay){
   clearTimeout(hideT);
@@ -585,7 +588,7 @@ function showToast(title, pct, acts, okay){
   $('#upt').textContent = title; $('#upi').style.width = Math.round(pct*100) + '%';
   const w = $('#upwho'); w.textContent = 'posting as ';
   const nm = document.createElement('bdi'); nm.textContent = myName(); w.append(nm);
-  if (!busy){ const c = document.createElement('button'); c.type = 'button'; c.textContent = 'change'; c.onclick = () => { $('#upname').value = myName(); sheet.classList.add('on'); }; w.append(' · ', c); }
+  if (!busy){ const c = document.createElement('button'); c.type = 'button'; c.textContent = 'change'; c.onclick = () => { $('#upname').value = myName(); sheetOn(); }; w.append(' · ', c); }
   const a = $('#upacts'); a.textContent = '';
   for (const [label, fn, alt] of (acts || [])){ const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (alt) b.className = 'alt'; b.onclick = fn; a.append(b); }
   a.style.display = acts && acts.length ? 'flex' : 'none';

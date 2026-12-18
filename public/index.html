@@ -120,8 +120,8 @@ form .btn{margin-left:auto}
 #note{font-weight:700;min-height:1.4em;margin-top:12px;font-size:15px}
 #note.bad{color:#c2103f}
 
-#wall{max-width:1240px;margin:clamp(40px,6vw,72px) auto 0;columns:4 260px;column-gap:22px}
-.card{break-inside:avoid;display:inline-block;width:100%;margin:14px 0 12px;background:var(--cream);border:3px solid var(--ink);border-radius:6px;padding:16px 16px 12px;box-shadow:6px 6px 0 rgba(0,0,0,.55);transform:rotate(var(--rot,0deg));position:relative;animation:pop .5s cubic-bezier(.3,1.7,.5,1) both}
+#wall{max-width:1240px;margin:clamp(40px,6vw,72px) auto 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:30px 26px}
+.card{width:290px;flex:0 0 auto;margin:0;background:var(--cream);border:3px solid var(--ink);border-radius:6px;padding:16px 16px 12px;box-shadow:6px 6px 0 rgba(0,0,0,.55);transform:rotate(var(--rot,0deg));position:relative;animation:pop .5s cubic-bezier(.3,1.7,.5,1) both}
 @keyframes pop{from{transform:scale(.6) rotate(12deg);opacity:0}}
 .card.c1{background:var(--pink)}.card.c2{background:var(--gold)}.card.c3{background:#fff}.card.c4{background:var(--lime)}
 .card::before{content:"";position:absolute;top:-13px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,244,220,.6);border:1px dashed rgba(23,16,12,.35);transform:rotate(-3deg)}
@@ -130,6 +130,7 @@ form .btn{margin-left:auto}
 .card cite{display:block;font-style:normal;font-weight:900;text-transform:uppercase;letter-spacing:.1em;font-size:12px;margin-top:10px;unicode-bidi:plaintext}
 .card cite::before{content:"— "}
 .card .x{position:absolute;top:-12px;right:-12px;width:30px;height:30px;border-radius:50%;background:#c2103f;color:#fff;font-weight:900;border:2px solid var(--ink)}
+@media(max-width:640px){.card{width:100%}}
 #empty{color:var(--cream);font-family:var(--hand);font-size:26px;text-align:center;margin-top:40px}
 
 footer{background:var(--ink);color:var(--cream);text-align:center;padding:34px 18px 44px;font-weight:700;letter-spacing:.06em;font-size:13px;text-transform:uppercase}

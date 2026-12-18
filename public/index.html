@@ -133,6 +133,19 @@ form .btn{margin-left:auto}
 footer{background:var(--ink);color:var(--cream);text-align:center;padding:34px 18px 44px;font-weight:700;letter-spacing:.06em;font-size:13px;text-transform:uppercase}
 footer b{color:var(--pink)}
 
+/* ---------- door + music ---------- */
+#door{position:fixed;inset:0;z-index:80;background:url(/img/leopard-pink.svg) center/clamp(380px,46vw,640px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;cursor:pointer;transition:transform .6s cubic-bezier(.7,0,.3,1),opacity .6s}
+#door.gone{transform:translateY(-105%) rotate(-4deg);opacity:0;pointer-events:none}
+#door .big{font-family:var(--display);font-size:clamp(54px,15vw,170px);line-height:.86;text-transform:uppercase;color:var(--cream);-webkit-text-stroke:clamp(2px,.35vw,5px) var(--ink);paint-order:stroke fill;text-shadow:clamp(4px,.8vw,12px) clamp(4px,.8vw,12px) 0 var(--ink)}
+#door .btn{font-size:clamp(22px,4vw,38px);background:var(--lime);animation:pulse 1s ease-in-out infinite}
+#door small{font-family:var(--hand);font-size:clamp(18px,2.6vw,26px);background:var(--ink);color:var(--cream);padding:.1em .7em .2em;transform:rotate(-2deg)}
+@keyframes pulse{50%{transform:scale(1.08) rotate(-2deg)}}
+#snd{position:fixed;left:14px;bottom:14px;z-index:55;width:54px;height:54px;border-radius:50%;background:var(--lime);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:24px;display:none}
+.tune{max-width:420px;margin:0 auto 22px}
+.tune p{font-family:var(--hand);font-size:20px;text-transform:none;letter-spacing:0;margin-bottom:8px;color:var(--gold)}
+.tune .frame{aspect-ratio:16/9;border:3px solid var(--pink);border-radius:12px;overflow:hidden;background:#000}
+.tune iframe{width:100%;height:100%;display:block}
+
 /* ---------- overlays ---------- */
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 .paw{position:fixed;z-index:49;pointer-events:none;font-size:30px;animation:paw 1s ease-out forwards}
@@ -149,6 +162,12 @@ body.shake{animation:shake .5s}
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="door" role="button" tabindex="0" aria-label="Tap to enter and start the music">
+  <div class="big">Lara's<br>Wild<br>Birthday</div>
+  <span class="btn">Tap to enter 🐆</span>
+  <small>🔊 sound on. it's worth it.</small>
+</div>
+<button id="snd" type="button" aria-label="Mute or unmute the music">🔊</button>
 
 <div class="ticker" aria-hidden="true"><div id="t1"></div></div>
 
@@ -206,7 +225,7 @@ body.shake{animation:shake .5s}
   <p id="empty" hidden>No paw prints yet. Be the first!</p>
 </section>
 
-<footer>Made with <b>love</b> for Lara · Happy birthday, wild one 🐆</footer>
+<footer><div class="tune"><p>now playing: the party anthem</p><div class="frame"><div id="yt"></div></div></div>Made with <b>love</b> for Lara · Happy birthday, wild one 🐆</footer>
 
 <div id="lb" role="dialog" aria-label="Photo" aria-modal="true"><img alt=""></div>
 
@@ -278,6 +297,34 @@ addEventListener('pointerdown', e => {
   const p = document.createElement('div'); p.className = 'paw'; p.textContent = '🐾';
   p.style.left = e.clientX+'px'; p.style.top = e.clientY+'px'; p.style.setProperty('--r', (Math.random()*60-30)+'deg');
   document.body.appendChild(p); setTimeout(()=>p.remove(), 1000);
+});
+
+/* music: starts on the tap that opens the door (phones block sound before a tap) */
+const SONGS = ['btPJPFnesV4','_qDML_BCju8']; let si = 0, yt = null, ytReady = false, wantPlay = false, muted = false;
+const snd = $('#snd');
+window.onYouTubeIframeAPIReady = () => {
+  yt = new YT.Player('yt', { videoId: SONGS[0], playerVars: {playsinline:1, rel:0, modestbranding:1},
+    events: {
+      onReady: () => { ytReady = true; if (wantPlay) yt.playVideo(); },
+      onStateChange: e => { if (e.data === 0) { yt.seekTo(0); yt.playVideo(); } },
+      onError: () => { if (++si < SONGS.length) yt.loadVideoById(SONGS[si]); }
+    } });
+};
+{ const t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(t); }
+function enter(){
+  const d = $('#door'); if (d.classList.contains('gone')) return;
+  wantPlay = true; try{ if (ytReady) yt.playVideo(); }catch(e){}
+  d.classList.add('gone'); snd.style.display = 'block';
+  burst(innerWidth/2, innerHeight/2, 220);
+}
+$('#door').addEventListener('click', enter);
+$('#door').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') enter(); });
+snd.addEventListener('click', () => {
+  if (!ytReady) return;
+  const playing = yt.getPlayerState && yt.getPlayerState() === 1;
+  if (!playing){ yt.unMute(); yt.playVideo(); muted = false; }
+  else { muted = !muted; muted ? yt.mute() : yt.unMute(); }
+  snd.textContent = muted ? '🔇' : '🔊';
 });
 
 /* roar */
@@ -397,7 +444,7 @@ form.addEventListener('submit', async e => {
 try{ const w = localStorage.getItem('who'); if (w) $('#name').value = w; }catch(e){}
 
 tick(); setInterval(tick, 250);
-if (PARTY - Date.now() > 0) setTimeout(()=>burst(innerWidth/2, innerHeight*.35, 120), 700);
+
 })();
 </script>
 </body>

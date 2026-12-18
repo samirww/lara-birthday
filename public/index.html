@@ -179,6 +179,38 @@ body.party .hero{animation-duration:8s}
 body.shake{animation:shake .5s}
 @keyframes shake{20%{transform:translate(-6px,3px) rotate(-.6deg)}40%{transform:translate(6px,-4px) rotate(.6deg)}60%{transform:translate(-4px,4px)}80%{transform:translate(4px,-2px)}}
 
+/* ---------- big party photo upload ---------- */
+.upbig{display:flex;align-items:center;justify-content:center;gap:.45em;width:min(100%,560px);min-height:clamp(74px,10vw,96px);margin:clamp(20px,3vw,34px) auto 0;padding:0 1em;font-family:var(--display);font-size:clamp(24px,4.4vw,40px);line-height:1;text-transform:uppercase;letter-spacing:.02em;text-align:center;color:var(--ink);background:var(--lime);border:4px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);transform:rotate(-1.5deg);animation:nudge 2.4s ease-in-out infinite}
+.upbig small{display:block;font-family:var(--body);font-weight:900;font-size:.36em;letter-spacing:.1em;margin-top:.35em}
+.upbig .ico{font-size:1.15em;line-height:1}
+.upbig:active{transform:translate(4px,4px) rotate(-1.5deg);box-shadow:2px 2px 0 var(--ink)}
+@keyframes nudge{0%,100%{transform:rotate(-1.5deg) scale(1)}50%{transform:rotate(-1.5deg) scale(1.04)}}
+#upbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:56;transform:translateX(-50%);width:min(calc(100vw - 28px),460px);min-height:66px;display:none;align-items:center;justify-content:center;gap:.4em;padding:0 .8em;font-family:var(--display);font-size:clamp(21px,5.6vw,26px);line-height:1;text-transform:uppercase;letter-spacing:.02em;text-align:center;color:var(--ink);background:var(--pink);border:4px solid var(--ink);border-radius:99px;box-shadow:5px 5px 0 var(--ink)}
+#upbar.on{display:flex}
+#upbar:active{transform:translate(calc(-50% + 3px),3px);box-shadow:2px 2px 0 var(--ink)}
+#upbar.done{background:var(--lime)}
+body.hasbar #snd{bottom:calc(96px + env(safe-area-inset-bottom))}
+body.hasbar footer{padding-bottom:120px}
+#upsheet{position:fixed;inset:0;z-index:72;background:rgba(23,16,12,.82);display:none;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+#upsheet.on{display:flex}
+@media(min-width:700px){#upsheet{align-items:center}}
+#upsheet .box{background:var(--cream);border:4px solid var(--ink);border-radius:26px;box-shadow:10px 10px 0 var(--pink);padding:24px 20px 20px;max-width:440px;width:100%;text-align:center;position:relative}
+#upsheet h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,8vw,36px);line-height:.95;margin-bottom:6px}
+#upsheet p{font-family:var(--hand);font-size:21px;margin-bottom:14px}
+#upsheet .go{display:flex;align-items:center;justify-content:center;gap:.4em;width:100%;min-height:68px;font-family:var(--display);font-size:24px;line-height:1;text-transform:uppercase;background:var(--lime);color:var(--ink);border:4px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink)}
+#upsheet .close{position:absolute;top:-14px;right:-10px;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--cream);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;border:3px solid var(--cream)}
+#upsheet .err{color:#c2103f;font-weight:700;min-height:1.2em;margin-top:8px;font-size:15px}
+#uptoast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:57;transform:translateX(-50%);width:min(calc(100vw - 28px),460px);background:var(--ink);color:var(--cream);border:3px solid var(--cream);border-radius:20px;box-shadow:5px 5px 0 var(--pink);padding:14px 16px;display:none;text-align:center}
+#uptoast.on{display:block}
+#uptoast b{display:block;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.05;text-transform:uppercase;color:var(--lime)}
+#uptoast .who{font-size:13px;font-weight:700;letter-spacing:.04em;margin-top:4px;opacity:.85}
+#uptoast .who button{background:none;color:var(--gold);text-decoration:underline;font-weight:900;padding:0 .2em}
+#uptoast .track{height:14px;background:#ffffff22;border-radius:99px;margin-top:10px;overflow:hidden;border:2px solid var(--cream)}
+#uptoast .track i{display:block;height:100%;width:0;background:var(--pink);border-radius:99px;transition:width .25s}
+#uptoast .acts{display:flex;gap:10px;justify-content:center;margin-top:10px}
+#uptoast .acts button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 1em;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:13px;line-height:1;border-radius:99px;background:var(--gold);color:var(--ink);border:2px solid var(--cream)}
+#uptoast .acts button.alt{background:transparent;color:var(--cream)}
+#uptoast.okay .track i{background:var(--lime)}
 </style>
 </head>
 <body>
@@ -209,6 +241,7 @@ body.shake{animation:shake .5s}
   </div>
   <div class="when">Sat 19 Dec · Be there <u>before</u> 12:00 PM · Jewelz by Danube, Dubai</div>
   <div class="hush">Lara walks in at 12:00. Don't be late, and don't tell her!</div>
+  <button class="upbig" id="upbig" type="button"><span class="ico" aria-hidden="true">📸</span><span>Upload party photos<small>straight from your phone</small></span></button>
   <div class="roarpill">Lara got <b id="rt">0</b> roars 🐆</div>
   <div class="cta">
     <button class="btn" id="roar" type="button">Roar for Lara 🐆</button>
@@ -239,6 +272,8 @@ body.shake{animation:shake .5s}
   <h2>Leave your <em>paw print</em></h2>
   <p class="lede">write Lara something. add a photo of you two. she reads it all at the party.</p>
 
+  <button class="upbig" id="upbig2" type="button"><span class="ico" aria-hidden="true">📸</span><span>Upload party photos<small>pick lots at once</small></span></button>
+
   <form id="f" novalidate>
     <label for="name">Your name</label>
     <input type="text" id="name" name="name" maxlength="40" placeholder="who dis?" autocomplete="name" dir="auto">
@@ -263,6 +298,17 @@ body.shake{animation:shake .5s}
   <input type="text" id="askname" maxlength="40" placeholder="your name" dir="auto" autocomplete="name">
   <button class="btn" id="askgo" type="button">Roarrr 🐆</button>
 </div></div>
+<button id="upbar" type="button" aria-label="Upload your party photos"><span aria-hidden="true">📸</span><span>Upload party photos</span></button>
+<input type="file" id="bulk" accept="image/*" multiple style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true">
+<div id="upsheet" role="dialog" aria-modal="true" aria-labelledby="uph"><div class="box">
+  <button class="close" id="upx" type="button" aria-label="Close">✕</button>
+  <h3 id="uph">Share your party pics 📸</h3>
+  <p>they go straight onto Lara's wall</p>
+  <input type="text" id="upname" maxlength="40" placeholder="your name" dir="auto" autocomplete="name">
+  <button class="go" id="upgo" type="button"><span aria-hidden="true">📸</span><span>Choose photos</span></button>
+  <div class="err" id="uperr" role="status" aria-live="polite"></div>
+</div></div>
+<div id="uptoast" role="status" aria-live="polite"><b id="upt"></b><div class="who" id="upwho"></div><div class="track"><i id="upi"></i></div><div class="acts" id="upacts"></div></div>
 <div id="lb" role="dialog" aria-label="Photo" aria-modal="true"><img alt=""></div>
 
 <script>
@@ -354,7 +400,7 @@ window.onYouTubeIframeAPIReady = () => {
 function enter(){
   const d = $('#door'); if (d.classList.contains('gone')) return;
   wantPlay = true; try{ if (ytReady) yt.playVideo(); }catch(e){}
-  d.classList.add('gone'); snd.style.display = 'block';
+  d.classList.add('gone'); snd.style.display = 'block'; $('#upbar').classList.add('on'); document.body.classList.add('hasbar');
   size(); burst(innerWidth/2, innerHeight/2, 220);
   setTimeout(() => { burst(innerWidth*.2, innerHeight*.3, 120); burst(innerWidth*.8, innerHeight*.3, 120); }, 500);
 }
@@ -507,6 +553,110 @@ form.addEventListener('submit', async e => {
   btn.disabled = false; btn.textContent = 'Send it 🐾';
 });
 try{ const w = localStorage.getItem('who'); if (w) $('#name').value = w; }catch(e){}
+
+/* ---------- big party photo upload: many photos at once, one post each ---------- */
+const bulk = $('#bulk'), bar = $('#upbar'), sheet = $('#upsheet'), toast = $('#uptoast');
+const MAXPICK = 30;
+let busy = false, failed = [], hideT = 0;
+const myName = () => { try{ return who || localStorage.getItem('who') || $('#name').value.trim(); }catch(e){ return who || $('#name').value.trim(); } };
+function openPicker(){ bulk.value = ''; bulk.click(); }
+function startUpload(){
+  if (busy) return;
+  const n = myName();
+  if (!n){ sheet.classList.add('on'); $('#uperr').textContent = ''; setTimeout(() => $('#upname').focus(), 50); return; }
+  openPicker();
+}
+function sheetGo(){
+  const v = $('#upname').value.trim();
+  if (!v){ $('#uperr').textContent = 'Tell Lara who you are first!'; $('#upname').focus(); return; }
+  who = v.slice(0, 40); try{ localStorage.setItem('who', who); }catch(e){}
+  if (!$('#name').value) $('#name').value = who;
+  sheet.classList.remove('on'); openPicker();
+}
+['#upbig','#upbig2','#upbar'].forEach(id => $(id).addEventListener('click', startUpload));
+$('#upgo').addEventListener('click', sheetGo);
+$('#upname').addEventListener('keydown', e => { if (e.key === 'Enter') sheetGo(); });
+$('#upx').addEventListener('click', () => sheet.classList.remove('on'));
+sheet.addEventListener('click', e => { if (e.target === sheet) sheet.classList.remove('on'); });
+
+function showToast(title, pct, acts, okay){
+  clearTimeout(hideT);
+  toast.className = 'on' + (okay ? ' okay' : '');
+  $('#upt').textContent = title; $('#upi').style.width = Math.round(pct*100) + '%';
+  const w = $('#upwho'); w.textContent = 'posting as ';
+  const nm = document.createElement('bdi'); nm.textContent = myName(); w.append(nm);
+  if (!busy){ const c = document.createElement('button'); c.type = 'button'; c.textContent = 'change'; c.onclick = () => { $('#upname').value = myName(); sheet.classList.add('on'); }; w.append(' · ', c); }
+  const a = $('#upacts'); a.textContent = '';
+  for (const [label, fn, alt] of (acts || [])){ const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (alt) b.className = 'alt'; b.onclick = fn; a.append(b); }
+  a.style.display = acts && acts.length ? 'flex' : 'none';
+}
+const hideToast = () => { toast.className = ''; };
+
+async function shrinkSafe(file){
+  let b = await shrink(file);
+  if (b && b.size > 1.5e6) b = await shrinkTo(file, 1200, .7);
+  if (!b || !b.size) throw new Error('read');
+  return b;
+}
+async function shrinkTo(file, max, q){
+  let src;
+  try{ src = await createImageBitmap(file, {imageOrientation:'from-image'}); }
+  catch(e){ src = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(file); }); }
+  const k = Math.min(1, max / Math.max(src.width, src.height));
+  const c = document.createElement('canvas'); c.width = Math.round(src.width*k); c.height = Math.round(src.height*k);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); if (src.close) src.close();
+  return new Promise(ok => c.toBlob(ok, 'image/jpeg', q));
+}
+function send(blob, name, onProg){
+  return new Promise((ok, no) => {
+    const fd = new FormData(); fd.append('name', name); fd.append('msg', ''); fd.append('photo', blob, 'photo.jpg');
+    const x = new XMLHttpRequest(); x.open('POST', '/api/posts'); x.timeout = 90000;
+    x.upload.onprogress = e => { if (e.lengthComputable) onProg(e.loaded / e.total); };
+    x.onload = () => { let j = {}; try{ j = JSON.parse(x.responseText); }catch(e){}
+      if (x.status >= 200 && x.status < 300 && j.id) ok(j); else { const er = new Error(j.error || 'Upload failed'); er.hard = x.status === 429 || x.status === 413 || x.status === 400; no(er); } };
+    x.onerror = x.ontimeout = () => no(new Error('net'));
+    x.send(fd);
+  });
+}
+async function runQueue(files){
+  if (busy || !files.length) return;
+  busy = true; failed = [];
+  const name = myName() || 'Mystery guest', total = files.length; let done = 0, okN = 0, stop = '', firstNew = null;
+  const step = (i, f) => showToast(`Uploading ${Math.min(i+1,total)} of ${total} 📸`, (i + f) / total);
+  for (let i = 0; i < total; i++){
+    if (stop){ failed.push(files[i]); continue; }
+    step(i, 0);
+    try{
+      const blob = await shrinkSafe(files[i]); step(i, .15);
+      let j;
+      try{ j = await send(blob, name, p => step(i, .15 + p*.8)); }
+      catch(e){ if (e.hard) throw e; await new Promise(r => setTimeout(r, 1500)); j = await send(blob, name, p => step(i, .15 + p*.8)); }
+      seen.add(j.id); const el = card(j); wall.prepend(el); firstNew = el; $('#empty').hidden = true; okN++;
+    }catch(e){ failed.push(files[i]); if (e.hard && /easy tiger|full/i.test(e.message)) stop = e.message; }
+    done++;
+  }
+  busy = false;
+  if (!failed.length){
+    showToast(okN === 1 ? 'Uploaded! It\'s on Lara\'s wall 🐆' : `Uploaded! ${okN} photos on Lara's wall 🐆`, 1, [['See the wall', () => { hideToast(); (firstNew || wall).scrollIntoView({behavior:'smooth', block:'center'}); }], ['Add more', () => { hideToast(); startUpload(); }, true]], true);
+    bar.classList.add('done'); bar.lastElementChild.textContent = 'Uploaded! Add more';
+    setTimeout(() => { bar.classList.remove('done'); bar.lastElementChild.textContent = 'Upload party photos'; }, 6000);
+    const r = bar.getBoundingClientRect(); burst(r.left + r.width/2, r.top, 200);
+    hideT = setTimeout(hideToast, 9000);
+  } else {
+    const msg = stop ? stop : okN ? `${okN} uploaded, ${failed.length} didn't make it` : `Couldn't upload ${failed.length === 1 ? 'that photo' : 'those photos'}`;
+    const acts = stop ? [['OK', hideToast, true]] : [['Try again', () => runQueue(failed.slice())], ['Close', hideToast, true]];
+    showToast(msg, okN / total, acts, false);
+  }
+}
+bulk.addEventListener('change', () => {
+  let files = [...bulk.files].filter(f => !f.type || f.type.startsWith('image/'));
+  bulk.value = '';
+  if (!files.length) return;
+  if (files.length > MAXPICK){ files = files.slice(0, MAXPICK); }
+  runQueue(files);
+});
+addEventListener('beforeunload', e => { if (busy){ e.preventDefault(); e.returnValue = ''; } });
+
 
 tick(); setInterval(tick, 250);
 

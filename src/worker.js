@@ -1,8 +1,8 @@
 import { DurableObject } from "cloudflare:workers";
 
 const MAX_PHOTO = 1.6 * 1024 * 1024;
-const MAX_POSTS = 2000;
-const PER_IP_HOUR = 80; // generous: a whole party can share one wifi
+const MAX_POSTS = 4000;
+const PER_IP_HOUR = 600; // a whole party shares one wifi and guests upload photos in batches
 
 export class Wall extends DurableObject {
   constructor(ctx, env) {
@@ -23,7 +23,7 @@ export class Wall extends DurableObject {
   }
   list() {
     return this.sql
-      .exec(`SELECT id,name,msg,photo IS NOT NULL AS p,ts FROM posts ORDER BY ts DESC LIMIT 600`)
+      .exec(`SELECT id,name,msg,photo IS NOT NULL AS p,ts FROM posts ORDER BY ts DESC LIMIT 1000`)
       .toArray()
       .map((r) => ({ id: r.id, name: r.name, msg: r.msg, photo: !!r.p, ts: r.ts }));
   }

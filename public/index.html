@@ -185,11 +185,10 @@ body.shake{animation:shake .5s}
 .upbig .ico{font-size:1.15em;line-height:1}
 .upbig:active{transform:translate(4px,4px) rotate(-1.5deg);box-shadow:2px 2px 0 var(--ink)}
 @keyframes nudge{0%,100%{transform:rotate(-1.5deg) scale(1)}50%{transform:rotate(-1.5deg) scale(1.04)}}
-#upbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:56;transform:translateX(-50%);width:min(calc(100vw - 28px),460px);min-height:66px;display:none;align-items:center;justify-content:center;gap:.4em;padding:0 .8em;font-family:var(--display);font-size:clamp(21px,5.6vw,26px);line-height:1;text-transform:uppercase;letter-spacing:.02em;text-align:center;color:var(--ink);background:var(--pink);border:4px solid var(--ink);border-radius:99px;box-shadow:5px 5px 0 var(--ink)}
-#upbar.on{display:flex}
-#upbar:active{transform:translate(calc(-50% + 3px),3px);box-shadow:2px 2px 0 var(--ink)}
-#upbar.done{background:var(--lime)}
-body.hasbar #snd{bottom:calc(96px + env(safe-area-inset-bottom))}
+#upbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:85;transform:translateX(-50%) rotate(-1deg);width:min(calc(100vw - 28px),480px);min-height:72px;display:flex;align-items:center;justify-content:center;gap:.4em;padding:0 .8em;font-family:var(--display);font-size:clamp(22px,6vw,28px);line-height:1;text-transform:uppercase;letter-spacing:.02em;text-align:center;color:var(--ink);background:var(--lime);border:4px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink)}
+#upbar:active{transform:translate(calc(-50% + 3px),3px) rotate(-1deg);box-shadow:2px 2px 0 var(--ink)}
+#upbar.done{background:var(--pink)}
+body.hasbar #snd{bottom:calc(100px + env(safe-area-inset-bottom))}
 body.hasbar footer{padding-bottom:120px}
 #upsheet{position:fixed;inset:0;z-index:72;background:rgba(23,16,12,.82);display:none;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 #upsheet.on{display:flex}
@@ -200,7 +199,7 @@ body.hasbar footer{padding-bottom:120px}
 #upsheet .go{display:flex;align-items:center;justify-content:center;gap:.4em;width:100%;min-height:68px;font-family:var(--display);font-size:24px;line-height:1;text-transform:uppercase;background:var(--lime);color:var(--ink);border:4px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink)}
 #upsheet .close{position:absolute;top:-14px;right:-10px;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--cream);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;border:3px solid var(--cream)}
 #upsheet .err{color:#c2103f;font-weight:700;min-height:1.2em;margin-top:8px;font-size:15px}
-#uptoast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:57;transform:translateX(-50%);width:min(calc(100vw - 28px),460px);background:var(--ink);color:var(--cream);border:3px solid var(--cream);border-radius:20px;box-shadow:5px 5px 0 var(--pink);padding:14px 16px;display:none;text-align:center}
+#uptoast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));z-index:86;transform:translateX(-50%);width:min(calc(100vw - 28px),460px);background:var(--ink);color:var(--cream);border:3px solid var(--cream);border-radius:20px;box-shadow:5px 5px 0 var(--pink);padding:14px 16px;display:none;text-align:center}
 #uptoast.on{display:block}
 #uptoast b{display:block;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.05;text-transform:uppercase;color:var(--lime)}
 #uptoast .who{font-size:13px;font-weight:700;letter-spacing:.04em;margin-top:4px;opacity:.85}
@@ -213,7 +212,7 @@ body.hasbar footer{padding-bottom:120px}
 #uptoast.okay .track i{background:var(--lime)}
 </style>
 </head>
-<body>
+<body class="hasbar">
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="door" role="button" tabindex="0" aria-label="Tap to enter and start the music">
   <div class="big">Lara's<br>Wild<br>Birthday</div>
@@ -400,7 +399,7 @@ window.onYouTubeIframeAPIReady = () => {
 function enter(){
   const d = $('#door'); if (d.classList.contains('gone')) return;
   wantPlay = true; try{ if (ytReady) yt.playVideo(); }catch(e){}
-  d.classList.add('gone'); snd.style.display = 'block'; $('#upbar').classList.add('on'); document.body.classList.add('hasbar');
+  d.classList.add('gone'); snd.style.display = 'block';
   size(); burst(innerWidth/2, innerHeight/2, 220);
   setTimeout(() => { burst(innerWidth*.2, innerHeight*.3, 120); burst(innerWidth*.8, innerHeight*.3, 120); }, 500);
 }
@@ -573,7 +572,8 @@ function sheetGo(){
   if (!$('#name').value) $('#name').value = who;
   sheet.classList.remove('on'); openPicker();
 }
-['#upbig','#upbig2','#upbar'].forEach(id => $(id).addEventListener('click', startUpload));
+['#upbig','#upbig2'].forEach(id => $(id).addEventListener('click', startUpload));
+bar.addEventListener('click', () => { enter(); startUpload(); });
 $('#upgo').addEventListener('click', sheetGo);
 $('#upname').addEventListener('keydown', e => { if (e.key === 'Enter') sheetGo(); });
 $('#upx').addEventListener('click', () => sheet.classList.remove('on'));

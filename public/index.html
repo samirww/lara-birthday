@@ -98,6 +98,24 @@ h2 em{font-style:normal;color:var(--lime)}
   .pile .pol:nth-child(2),.pile .pol:nth-child(5),.pile .pol:nth-child(7){grid-column:1/3}
 }
 
+/* ---------- roar board ---------- */
+.roarpill{margin:16px auto 0;width:fit-content;font-family:var(--display);text-transform:uppercase;font-size:clamp(18px,2.6vw,30px);background:var(--ink);color:var(--gold);border-radius:99px;padding:.35em .9em .3em;transform:rotate(1deg)}
+.roarpill b{color:var(--pink);font-weight:400}
+.roars{background:var(--gold) url(/img/leopard-gold.svg) center/clamp(380px,46vw,640px);padding:clamp(44px,7vw,90px) 18px;text-align:center}
+.roars h2 em{color:var(--pink)}
+.roars .num{font-family:var(--display);font-size:clamp(90px,24vw,300px);line-height:.85;color:var(--pink);-webkit-text-stroke:clamp(3px,.5vw,7px) var(--ink);paint-order:stroke fill;text-shadow:clamp(5px,1vw,14px) clamp(5px,1vw,14px) 0 var(--ink);margin-top:10px}
+.roars .num.bump{animation:tick .35s cubic-bezier(.3,1.8,.5,1)}
+#who{max-width:1000px;margin:26px auto 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#who span{background:var(--cream);border:3px solid var(--ink);border-radius:99px;box-shadow:4px 4px 0 var(--ink);padding:.4em .9em;font-weight:900;font-size:clamp(14px,1.8vw,18px);position:relative;direction:ltr}
+#who span:nth-child(3n+1){background:var(--lime);transform:rotate(-2deg)}#who span:nth-child(3n+2){background:var(--pink);transform:rotate(1.5deg)}
+#who span:first-child::before{content:"👑 "}
+#who b{font-family:var(--display);font-weight:400;margin-left:.4em}
+#who .x{position:absolute;top:-10px;right:-10px;width:24px;height:24px;border-radius:50%;background:#c2103f;color:#fff;border:2px solid var(--ink);font-size:12px}
+#ask{position:fixed;inset:0;z-index:70;background:rgba(23,16,12,.82);display:none;align-items:center;justify-content:center;padding:20px}
+#ask.on{display:flex}
+#ask div{background:var(--cream);border:4px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--pink);padding:24px;max-width:420px;width:100%;text-align:center;transform:rotate(-1deg)}
+#ask h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:34px;margin-bottom:12px}
+
 /* ---------- wall ---------- */
 .wallsec{background:url(/img/leopard-night.svg) center/clamp(380px,46vw,640px);padding:clamp(50px,8vw,110px) 18px clamp(70px,9vw,120px)}
 .wallsec h2 em{color:var(--pink)}
@@ -191,6 +209,7 @@ body.shake{animation:shake .5s}
   </div>
   <div class="when">Sat 19 Dec · Be there <u>before</u> 12:00 PM · Jewelz by Danube, Dubai</div>
   <div class="hush">Lara walks in at 12:00. Don't be late, and don't tell her!</div>
+  <div class="roarpill">Lara got <b id="rt">0</b> roars 🐆</div>
   <div class="cta">
     <button class="btn" id="roar" type="button">Roar for Lara 🐆</button>
     <a class="btn cream" href="#wallsec">Leave a message</a>
@@ -204,6 +223,14 @@ body.shake{animation:shake .5s}
   <h2>Born <em>wild</em></h2>
   <p class="lede">exhibits 1 to 7: she was always like this</p>
   <div class="pile" id="pile"></div>
+</section>
+
+<section class="roars" id="roars">
+  <h2>Roars for <em>Lara</em></h2>
+  <div class="num" id="rn">0</div>
+  <p class="lede">who roared the loudest?</p>
+  <div id="who"></div>
+  <div class="cta"><button class="btn" id="roar2" type="button">Roar for Lara 🐆</button></div>
 </section>
 
 <div class="ticker lime" aria-hidden="true"><div id="t3"></div></div>
@@ -231,6 +258,11 @@ body.shake{animation:shake .5s}
 
 <footer><div class="tune"><p>now playing: the party anthem</p><div class="frame"><div id="yt"></div></div></div>Made with <b>love</b> for Lara · Happy birthday, wild one 🐆</footer>
 
+<div id="ask" role="dialog" aria-modal="true" aria-label="Who is roaring?"><div>
+  <h3>Who's roaring?</h3>
+  <input type="text" id="askname" maxlength="40" placeholder="your name" dir="auto" autocomplete="name">
+  <button class="btn" id="askgo" type="button">Roarrr 🐆</button>
+</div></div>
 <div id="lb" role="dialog" aria-label="Photo" aria-modal="true"><img alt=""></div>
 
 <script>
@@ -238,6 +270,10 @@ body.shake{animation:shake .5s}
 const PARTY = new Date('2026-12-19T12:00:00+04:00').getTime();
 const $ = s => document.querySelector(s);
 const reduce = false;
+
+const params = new URLSearchParams(location.search);
+let admin = params.get('admin') || '';
+try{ if (admin) sessionStorage.setItem('adm', admin); else admin = sessionStorage.getItem('adm') || ''; }catch(e){}
 
 /* tickers */
 const fill = (id, words) => { const h = words.map(w=>`<span>${w}</span><span>✦</span>`).join(''); $(id).innerHTML = h.repeat(6); };
@@ -297,7 +333,7 @@ function draw(){
 
 /* paw prints wherever you tap */
 addEventListener('pointerdown', e => {
-  if (reduce || e.target.closest('form,#lb')) return;
+  if (reduce || e.target.closest('form,#lb,#ask')) return;
   const p = document.createElement('div'); p.className = 'paw'; p.textContent = '🐾';
   p.style.left = e.clientX+'px'; p.style.top = e.clientY+'px'; p.style.setProperty('--r', (Math.random()*60-30)+'deg');
   document.body.appendChild(p); setTimeout(()=>p.remove(), 1000);
@@ -349,11 +385,37 @@ function roar(){
 }
 const ROARS = ['ROARRR 🐆','Louder!! 🐆','RAWR XD 🐆','She heard that 🐆','Again! 🐆'];
 let rc = 0;
-$('#roar').addEventListener('click', e => {
-  roar(); const r = e.currentTarget.getBoundingClientRect(); burst(r.left+r.width/2, r.top, 140);
-  e.currentTarget.textContent = ROARS[rc++ % ROARS.length];
-  if(!reduce){ document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake'); }
-});
+let who = ''; try{ who = localStorage.getItem('who') || ''; }catch(e){}
+let pend = 0, flushT = 0, shown = 0;
+function showRoars(d){
+  if (!d || typeof d.total !== 'number') return;
+  const t = d.total + pend;
+  if (t !== shown){ shown = t; $('#rt').textContent = t; const n = $('#rn'); n.textContent = t; n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump'); }
+  const box = $('#who'); box.textContent = '';
+  for (const w of d.who){ const s = document.createElement('span'); const nm = document.createElement('bdi'); nm.textContent = w.name; s.append(nm); const b = document.createElement('b'); b.textContent = '×' + w.n; s.append(b);
+    if (admin){ const x = document.createElement('button'); x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label','Remove this name');
+      x.onclick = async () => { const r = await fetch('/api/roars?name=' + encodeURIComponent(w.name), {method:'DELETE', headers:{'x-admin-key':admin}}); if (r.ok) showRoars(await r.json()); }; s.append(x); }
+    box.append(s); }
+}
+async function loadRoars(){ try{ if (pend) return; const r = await fetch('/api/roars', {cache:'no-store'}); if (r.ok) showRoars(await r.json()); }catch(e){} }
+async function flush(){ flushT = 0; const n = pend; if (!n || !who) return; pend = 0;
+  try{ const r = await fetch('/api/roars', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({name: who, n})}); if (r.ok) showRoars(await r.json()); }catch(e){} }
+function doRoar(btn){
+  roar(); const r = btn.getBoundingClientRect(); burst(r.left+r.width/2, r.top, 140);
+  btn.textContent = ROARS[rc++ % ROARS.length];
+  document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake');
+  pend = Math.min(pend + 1, 40); shown++; $('#rt').textContent = shown; $('#rn').textContent = shown;
+  if (!flushT) flushT = setTimeout(flush, 1200);
+}
+let askBtn = null;
+function roarClick(e){ const btn = e.currentTarget; if (who) return doRoar(btn); askBtn = btn; $('#ask').classList.add('on'); $('#askname').focus(); }
+function askDone(){ const v = $('#askname').value.trim(); if (!v){ $('#askname').focus(); return; }
+  who = v.slice(0, 40); try{ localStorage.setItem('who', who); }catch(e){} if (!$('#name').value) $('#name').value = who;
+  $('#ask').classList.remove('on'); doRoar(askBtn); }
+$('#roar').addEventListener('click', roarClick); $('#roar2').addEventListener('click', roarClick);
+$('#askgo').addEventListener('click', askDone);
+$('#askname').addEventListener('keydown', e => { if (e.key === 'Enter') askDone(); });
+$('#ask').addEventListener('click', e => { if (e.target.id === 'ask') $('#ask').classList.remove('on'); });
 
 /* album */
 const PHOTOS = [
@@ -378,9 +440,6 @@ addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('
 
 /* ---------- the wall ---------- */
 const wall = $('#wall'), note = $('#note'), form = $('#f'), fileIn = $('#file'), prev = $('#prev');
-const params = new URLSearchParams(location.search);
-let admin = params.get('admin') || '';
-try{ if (admin) sessionStorage.setItem('adm', admin); else admin = sessionStorage.getItem('adm') || ''; }catch(e){}
 const seen = new Set();
 const hash = s => { let h = 0; for (const c of s) h = (h*31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
 
@@ -404,7 +463,7 @@ async function load(){
     $('#empty').hidden = posts.length > 0;
   }catch(e){}
 }
-load(); setInterval(() => { if (!document.hidden) load(); }, 20000);
+load(); loadRoars(); setInterval(() => { if (!document.hidden){ load(); loadRoars(); } }, 15000);
 
 /* photo picking + shrinking on the phone before upload */
 let blob = null;
@@ -439,7 +498,7 @@ form.addEventListener('submit', async e => {
     if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.');
     seen.add(j.id); wall.prepend(card(j)); $('#empty').hidden = true;
     $('#msg').value = ''; blob = null; prev.style.display = 'none';
-    try{ localStorage.setItem('who', name); }catch(e){}
+    who = name; try{ localStorage.setItem('who', name); }catch(e){}
     note.textContent = 'Posted! Lara is going to love it 🐆';
     const b = btn.getBoundingClientRect(); burst(b.left+b.width/2, b.top, 160);
     wall.firstChild.scrollIntoView({behavior: reduce?'auto':'smooth', block:'center'});

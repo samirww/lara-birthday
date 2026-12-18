@@ -12,6 +12,7 @@ export class Wall extends DurableObject {
       id TEXT PRIMARY KEY, name TEXT, msg TEXT, photo BLOB, ip TEXT, ts INTEGER)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS album(name TEXT PRIMARY KEY, photo BLOB)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS roars(name TEXT PRIMARY KEY COLLATE NOCASE, n INTEGER, ts INTEGER)`);
   }
   list() {
     return this.sql
@@ -33,6 +34,18 @@ export class Wall extends DurableObject {
     const rows = this.sql.exec(`SELECT photo FROM posts WHERE id=?`, id).toArray();
     return rows.length && rows[0].photo ? rows[0].photo : null;
   }
+  roars() {
+    const rows = this.sql.exec(`SELECT name,n FROM roars ORDER BY n DESC, ts ASC LIMIT 200`).toArray();
+    const total = this.sql.exec(`SELECT COALESCE(SUM(n),0) t FROM roars`).one().t;
+    return { total, who: rows.map((r) => ({ name: r.name, n: r.n })) };
+  }
+  roar(name, n) {
+    const exists = this.sql.exec(`SELECT 1 FROM roars WHERE name=?`, name).toArray().length;
+    if (!exists && this.sql.exec(`SELECT COUNT(*) c FROM roars`).one().c >= 500) return this.roars();
+    this.sql.exec(`INSERT INTO roars(name,n,ts) VALUES(?,?,?) ON CONFLICT(name) DO UPDATE SET n=n+excluded.n`, name, n, Date.now());
+    return this.roars();
+  }
+  unroar(name) { this.sql.exec(`DELETE FROM roars WHERE name=?`, name); return this.roars(); }
   // The first caller gets the host key, once. After that it can never be read again.
   claim() {
     if (this.sql.exec(`SELECT v FROM meta WHERE k='key'`).toArray().length) return null;
@@ -102,6 +115,17 @@ export default {
     }
 
     const key = req.headers.get("x-admin-key") || "";
+    if (path === "/api/roars" && req.method === "GET") return json(await wall.roars());
+    if (path === "/api/roars" && req.method === "POST") {
+      let b; try { b = await req.json(); } catch { return json({ error: "Bad request." }, 400); }
+      const name = clean(b.name, 40); const n = Math.max(1, Math.min(40, Number(b.n) | 0));
+      if (!name) return json({ error: "Name needed." }, 400);
+      return json(await wall.roar(name, n));
+    }
+    if (path === "/api/roars" && req.method === "DELETE") {
+      if (!(await wall.isHost(key))) return json({ error: "Nope." }, 403);
+      return json(await wall.unroar(clean(url.searchParams.get("name"), 40)));
+    }
     if (path === "/api/claim" && req.method === "POST") {
       const k = await wall.claim();
       return k ? json({ key: k }) : json({ error: "Already claimed." }, 403);
